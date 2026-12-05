@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m actions_policy_check.cli "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+expect 1 samples/lockfile_cases.json
+expect 1 samples/sha_only.json
+expect 1 samples/allow_block.json
+expect 1 samples/locked.json
+expect 1 samples/reusable.json
+expect 0 samples/reusable_sha_only.json
+expect 0 samples/all_allowed.json
+expect 2 samples/bad.json
+expect 2 samples/missing.json
+expect 2
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail

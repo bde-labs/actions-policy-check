@@ -1,0 +1,51 @@
+{
+  "policy": {
+    "sha_pinning_required": false,
+    "require_lockfile": false,
+    "allow": [
+      "acme-labs/*",
+      "orbit-co/build@v2",
+      "pebble-dev/*"
+    ],
+    "block": [
+      "acme-labs/old-action@*",
+      "pebble-dev/lint@v1"
+    ]
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "onboarded": false,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@v6",
+          "level": "step"
+        },
+        {
+          "ref": "acme-labs/old-action@v3",
+          "level": "step"
+        },
+        {
+          "ref": "orbit-co/build@v2",
+          "level": "step"
+        },
+        {
+          "ref": "orbit-co/build@v3",
+          "level": "step"
+        },
+        {
+          "ref": "pebble-dev/lint@v1",
+          "level": "step"
+        },
+        {
+          "ref": "pebble-dev/lint@v2",
+          "level": "step"
+        },
+        {
+          "ref": "nimbus-works/deploy@3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f",
+          "level": "step"
+        }
+      ]
+    }
+  ]
+}
