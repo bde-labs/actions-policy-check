@@ -1,0 +1,31 @@
+{
+  "policy": {
+    "sha_pinning_required": true,
+    "require_lockfile": true,
+    "allow": [
+      "acme-labs/*",
+      "orbit-co/build@*"
+    ],
+    "block": [
+      "acme-labs/old-action@*"
+    ]
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/ok.yml",
+      "onboarded": true,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@v6",
+          "level": "step",
+          "locked_commit": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        },
+        {
+          "ref": "orbit-co/build@v2",
+          "level": "step",
+          "locked_commit": "2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e"
+        }
+      ]
+    }
+  ]
+}

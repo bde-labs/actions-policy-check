@@ -1,0 +1,35 @@
+{
+  "policy": {
+    "sha_pinning_required": true,
+    "require_lockfile": true,
+    "allow": [],
+    "block": []
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/caller.yml",
+      "onboarded": true,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@v6",
+          "level": "step"
+        },
+        {
+          "ref": "orbit-co/flows/.github/workflows/build.yml@v2",
+          "level": "job",
+          "callee_onboarded": true
+        },
+        {
+          "ref": "orbit-co/flows/.github/workflows/test.yml@v2",
+          "level": "job",
+          "callee_onboarded": false
+        },
+        {
+          "ref": "orbit-co/flows/.github/workflows/lint.yml@1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+          "level": "job",
+          "callee_onboarded": false
+        }
+      ]
+    }
+  ]
+}
