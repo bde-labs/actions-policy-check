@@ -1,0 +1,48 @@
+{
+  "policy": {
+    "sha_pinning_required": true,
+    "require_lockfile": true,
+    "allow": [
+      "acme-labs/checkout@v6",
+      "orbit-co/build@*",
+      "pebble-dev/*",
+      "nimbus-works/deploy@4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70"
+    ],
+    "block": [
+      "acme-labs/scan@v1"
+    ]
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/release.yml",
+      "onboarded": true,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@v6",
+          "level": "step",
+          "locked_commit": "1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d"
+        },
+        {
+          "ref": "orbit-co/build@v2",
+          "level": "step",
+          "locked_commit": "2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e"
+        },
+        {
+          "ref": "pebble-dev/lint@v1",
+          "level": "step",
+          "locked_commit": "3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f"
+        },
+        {
+          "ref": "nimbus-works/deploy@v9",
+          "level": "step",
+          "locked_commit": "4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e6f70"
+        },
+        {
+          "ref": "acme-labs/scan@v1",
+          "level": "step",
+          "locked_commit": "2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e"
+        }
+      ]
+    }
+  ]
+}
