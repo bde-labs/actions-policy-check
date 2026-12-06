@@ -1,0 +1,24 @@
+{
+  "policy": {
+    "sha_pinning_required": true,
+    "require_lockfile": false,
+    "allow": [],
+    "block": []
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/caller.yml",
+      "onboarded": false,
+      "uses": [
+        {
+          "ref": "orbit-co/flows/.github/workflows/build.yml@v2",
+          "level": "job"
+        },
+        {
+          "ref": "orbit-co/flows/.github/workflows/test.yml@2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e",
+          "level": "job"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "policy": {
+    "sha_pinning_required": true,
+    "require_lockfile": "yes",
+    "allow": [
+      "acme-labs*/*",
+      "orbit-co/build"
+    ],
+    "block": [
+      "!pebble-dev/lint@v1"
+    ]
+  },
+  "workflows": [
+    {
+      "path": "",
+      "onboarded": true,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@v6",
+          "level": "step",
+          "locked_commit": "abc"
+        },
+        {
+          "ref": "./local",
+          "level": "step"
+        },
+        {
+          "ref": "docker://alpine@3",
+          "level": "step"
+        },
+        {
+          "ref": "acme-labs/x@v1",
+          "level": "container"
+        },
+        {
+          "ref": "orbit-co/flows@v1",
+          "level": "job"
+        },
+        {
+          "ref": "acme-labs/y@v1",
+          "level": "step",
+          "callee_onboarded": true
+        }
+      ]
+    },
+    {
+      "path": "x.yml",
+      "uses": []
+    }
+  ]
+}

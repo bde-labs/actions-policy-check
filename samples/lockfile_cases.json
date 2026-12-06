@@ -1,0 +1,52 @@
+{
+  "policy": {
+    "sha_pinning_required": true,
+    "require_lockfile": true,
+    "allow": [],
+    "block": []
+  },
+  "workflows": [
+    {
+      "path": ".github/workflows/a-onboarded.yml",
+      "onboarded": true,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@v6",
+          "level": "step"
+        },
+        {
+          "ref": "orbit-co/build@v2",
+          "level": "step"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/b-pinned.yml",
+      "onboarded": false,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+          "level": "step"
+        },
+        {
+          "ref": "orbit-co/build@2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d5e",
+          "level": "step"
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/c-tags.yml",
+      "onboarded": false,
+      "uses": [
+        {
+          "ref": "acme-labs/checkout@v6",
+          "level": "step"
+        },
+        {
+          "ref": "orbit-co/build@main",
+          "level": "step"
+        }
+      ]
+    }
+  ]
+}
